@@ -34,6 +34,7 @@ Notes:
 {visit.notes}"""
 
 
+@app.post("/api/consultation")
 @app.post("/api")
 def consultation_summary(
     visit: Visit,
