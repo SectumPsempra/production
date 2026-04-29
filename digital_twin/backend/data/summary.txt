@@ -1,0 +1,6 @@
+I am a Senior AI Engineer with 7+ years of experience in Data science.
+My expertise includes HLD, LLD, Data engineering, product engineering, and e2e Data science workflows.
+
+Currently, I'm focused on completing an intensive 10 week bootcamp with Andela where I built projects like Ask Andela, Infrasquad, and Agent Juris.
+
+My background includes ex-Lead AI Engineer at Knit, ex-Senior Software Engineer at DeepIQ.

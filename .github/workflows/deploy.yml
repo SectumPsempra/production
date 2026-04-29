@@ -1,0 +1,83 @@
+name: Deploy Digital Twin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'digital_twin/**'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - test
+          - prod
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to ${{ github.event.inputs.environment || 'dev' }}
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || 'dev' }}
+
+    defaults:
+      run:
+        working-directory: digital_twin
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud (Workload Identity)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ secrets.DEFAULT_GCP_REGION }}-docker.pkg.dev --quiet
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: digital_twin/frontend/package-lock.json
+
+      - name: Run Deployment Script
+        run: |
+          export GOOGLE_CLOUD_PROJECT=${{ secrets.GCP_PROJECT_ID }}
+          export DEFAULT_GCP_REGION=${{ secrets.DEFAULT_GCP_REGION }}
+          export OPENROUTER_API_KEY=${{ secrets.OPENROUTER_API_KEY }}
+
+          chmod +x scripts/deploy.sh
+          ./scripts/deploy.sh ${{ github.event.inputs.environment || 'dev' }}
+
+      - name: Get Deployment URLs
+        id: deploy_outputs
+        working-directory: digital_twin/terraform
+        run: |
+          terraform workspace select ${{ github.event.inputs.environment || 'dev' }}
+          echo "frontend_url=$(terraform output -raw frontend_url)" >> $GITHUB_OUTPUT
+          echo "backend_url=$(terraform output -raw backend_url)"   >> $GITHUB_OUTPUT
+
+      - name: Deployment Summary
+        run: |
+          echo "✅ Deployment Complete!"
+          echo "🌐 Frontend : ${{ steps.deploy_outputs.outputs.frontend_url }}"
+          echo "📡 Backend  : ${{ steps.deploy_outputs.outputs.backend_url }}"

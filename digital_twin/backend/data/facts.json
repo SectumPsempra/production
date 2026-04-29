@@ -1,0 +1,21 @@
+{
+  "full_name": "Amit Bhatt",
+  "name": "Amit",
+  "current_role": "Senior AI Engineer",
+  "location": "India",
+  "email": "bhattamit991@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/amit-bhatt/",
+  "specialties": [
+    "LLM Engineering",
+    "Technical Writing",
+    "Data Science"
+  ],
+  "years_experience": 7.5,
+  "education": [
+    {
+      "degree": "Bachelor of Technology in Computer Science and Engineering",
+      "institution": "NIT Arunachal Pradesh",
+      "year": "2018"
+    }
+  ]
+}
