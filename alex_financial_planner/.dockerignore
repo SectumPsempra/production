@@ -1,0 +1,11 @@
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/node_modules
+**/.next
+**/.git
+**/.env
+**/.env.local
+**/terraform
+**/README.md

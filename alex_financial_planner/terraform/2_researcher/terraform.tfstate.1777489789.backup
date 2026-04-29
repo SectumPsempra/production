@@ -1,0 +1,311 @@
+{
+  "version": 4,
+  "terraform_version": "1.14.9",
+  "serial": 7,
+  "lineage": "fed68669-618a-fbd3-d8c6-90ab307ff8df",
+  "outputs": {
+    "artifact_registry_url": {
+      "value": "us-central1-docker.pkg.dev/alex-financial-planner/alex",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "google_cloud_run_v2_service",
+      "name": "researcher",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "status": "tainted",
+          "schema_version": 0,
+          "attributes": {
+            "annotations": null,
+            "binary_authorization": [],
+            "build_config": [],
+            "client": null,
+            "client_version": null,
+            "conditions": null,
+            "create_time": null,
+            "creator": null,
+            "custom_audiences": null,
+            "delete_time": null,
+            "deletion_protection": true,
+            "description": null,
+            "effective_annotations": null,
+            "effective_labels": {
+              "goog-terraform-provisioned": "true"
+            },
+            "etag": null,
+            "expire_time": null,
+            "generation": null,
+            "id": "projects/alex-financial-planner/locations/us-central1/services/alex-researcher",
+            "ingress": null,
+            "invoker_iam_disabled": null,
+            "labels": null,
+            "last_modifier": null,
+            "latest_created_revision": null,
+            "latest_ready_revision": null,
+            "launch_stage": null,
+            "location": "us-central1",
+            "name": "alex-researcher",
+            "observed_generation": null,
+            "project": "alex-financial-planner",
+            "reconciling": null,
+            "scaling": [],
+            "template": [
+              {
+                "annotations": null,
+                "containers": [
+                  {
+                    "args": null,
+                    "base_image_uri": "",
+                    "build_info": [],
+                    "command": null,
+                    "depends_on": null,
+                    "env": [
+                      {
+                        "name": "CLOUD_SQL_CONNECTION_NAME",
+                        "value": "alex-financial-planner:us-central1:alex-postgres",
+                        "value_source": []
+                      },
+                      {
+                        "name": "CLOUD_SQL_SOCKET_DIR",
+                        "value": "/cloudsql",
+                        "value_source": []
+                      },
+                      {
+                        "name": "DB_NAME",
+                        "value": "alex",
+                        "value_source": []
+                      },
+                      {
+                        "name": "DB_PASSWORD",
+                        "value": "",
+                        "value_source": [
+                          {
+                            "secret_key_ref": [
+                              {
+                                "secret": "alex-db-password",
+                                "version": "latest"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "DB_USER",
+                        "value": "alex",
+                        "value_source": []
+                      },
+                      {
+                        "name": "ENV",
+                        "value": "production",
+                        "value_source": []
+                      },
+                      {
+                        "name": "OPENAI_API_KEY",
+                        "value": "",
+                        "value_source": [
+                          {
+                            "secret_key_ref": [
+                              {
+                                "secret": "alex-openai-api-key",
+                                "version": "latest"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "name": "OPENROUTER_API_KEY",
+                        "value": "",
+                        "value_source": [
+                          {
+                            "secret_key_ref": [
+                              {
+                                "secret": "alex-openrouter-api-key",
+                                "version": "latest"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "image": "us-central1-docker.pkg.dev/alex-financial-planner/alex/researcher:latest",
+                    "liveness_probe": [],
+                    "name": "",
+                    "ports": [],
+                    "resources": [
+                      {
+                        "cpu_idle": false,
+                        "limits": {
+                          "cpu": "2",
+                          "memory": "2Gi"
+                        },
+                        "startup_cpu_boost": false
+                      }
+                    ],
+                    "startup_probe": [],
+                    "volume_mounts": [
+                      {
+                        "mount_path": "/cloudsql",
+                        "name": "cloudsql"
+                      }
+                    ],
+                    "working_dir": ""
+                  }
+                ],
+                "encryption_key": "",
+                "execution_environment": "",
+                "gpu_zonal_redundancy_disabled": false,
+                "labels": null,
+                "max_instance_request_concurrency": 0,
+                "node_selector": [],
+                "revision": "",
+                "scaling": [
+                  {
+                    "max_instance_count": 3,
+                    "min_instance_count": 0
+                  }
+                ],
+                "service_account": "alex-app@alex-financial-planner.iam.gserviceaccount.com",
+                "session_affinity": false,
+                "timeout": "",
+                "volumes": [
+                  {
+                    "cloud_sql_instance": [
+                      {
+                        "instances": [
+                          "alex-financial-planner:us-central1:alex-postgres"
+                        ]
+                      }
+                    ],
+                    "empty_dir": [],
+                    "gcs": [],
+                    "name": "cloudsql",
+                    "nfs": [],
+                    "secret": []
+                  }
+                ],
+                "vpc_access": []
+              }
+            ],
+            "terminal_condition": null,
+            "terraform_labels": {
+              "goog-terraform-provisioned": "true"
+            },
+            "timeouts": null,
+            "traffic": null,
+            "traffic_statuses": null,
+            "uid": null,
+            "update_time": null,
+            "uri": null,
+            "urls": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "google_project_service.run"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_project_service",
+      "name": "artifact_registry",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "disable_dependent_services": null,
+            "disable_on_destroy": false,
+            "id": "alex-financial-planner/artifactregistry.googleapis.com",
+            "project": "alex-financial-planner",
+            "service": "artifactregistry.googleapis.com",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInJlYWQiOjYwMDAwMDAwMDAwMCwidXBkYXRlIjoxMjAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_project_service",
+      "name": "run",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "disable_dependent_services": null,
+            "disable_on_destroy": false,
+            "id": "alex-financial-planner/run.googleapis.com",
+            "project": "alex-financial-planner",
+            "service": "run.googleapis.com",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInJlYWQiOjYwMDAwMDAwMDAwMCwidXBkYXRlIjoxMjAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_project_service",
+      "name": "scheduler",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "disable_dependent_services": null,
+            "disable_on_destroy": false,
+            "id": "alex-financial-planner/cloudscheduler.googleapis.com",
+            "project": "alex-financial-planner",
+            "service": "cloudscheduler.googleapis.com",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInJlYWQiOjYwMDAwMDAwMDAwMCwidXBkYXRlIjoxMjAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "google_service_account",
+      "name": "scheduler",
+      "provider": "provider[\"registry.terraform.io/hashicorp/google\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "account_id": "alex-scheduler",
+            "create_ignore_already_exists": null,
+            "description": "",
+            "disabled": false,
+            "display_name": "Alex Scheduler Invoker",
+            "email": "alex-scheduler@alex-financial-planner.iam.gserviceaccount.com",
+            "id": "projects/alex-financial-planner/serviceAccounts/alex-scheduler@alex-financial-planner.iam.gserviceaccount.com",
+            "member": "serviceAccount:alex-scheduler@alex-financial-planner.iam.gserviceaccount.com",
+            "name": "projects/alex-financial-planner/serviceAccounts/alex-scheduler@alex-financial-planner.iam.gserviceaccount.com",
+            "project": "alex-financial-planner",
+            "timeouts": null,
+            "unique_id": "104280374314885075424"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDB9fQ=="
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
